@@ -19,12 +19,9 @@ const clubPrevention = [
   { icone: MessagesSquare, texte: "Accès à une communauté WhatsApp pour échanger" },
 ];
 
-// Sur grand écran, la formule la plus souscrite est au centre ; les autres gardent l'ordre des prix.
-// Sur mobile, les cartes restent empilées par prix croissant.
-const autres = ADHESIONS.filter((adhesion) => !("populaire" in adhesion && adhesion.populaire));
-const PLACES = ADHESIONS.map((adhesion) =>
-  "populaire" in adhesion && adhesion.populaire ? "lg:order-2" : adhesion === autres[0] ? "lg:order-1" : "lg:order-3",
-);
+// Sur grand écran : Standard à gauche, la formule la plus souscrite au centre, Découverte à droite.
+const ORDRE: Record<string, string> = { Standard: "lg:order-1", Illimitée: "lg:order-2", Découverte: "lg:order-3" };
+const PLACES = ADHESIONS.map((adhesion) => ORDRE[adhesion.nom]);
 
 const Tarifs = () => {
   const [isAnnual, setIsAnnual] = useState(true);
