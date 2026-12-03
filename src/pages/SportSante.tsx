@@ -16,6 +16,8 @@ import coachYoann from "@/assets/coach-yoann.png";
 import coachClarisse from "@/assets/coach-clarisse-new.jpg";
 import { StoreBadges } from "@/components/AppSection";
 import Planning from "@/components/Planning";
+import { EncartReservations } from "@/components/AnnonceReservations";
+import { LIEN_PLANNING } from "@/config/reservations";
 
 const SportSante = () => {
   // Fonction pour obtenir l'image du coach
@@ -91,6 +93,9 @@ const SportSante = () => {
               Toutes les séances sont encadrées par nos coach·es sportifs diplômés et kinésithérapeutes, pour vous garantir un accompagnement sécurisé et adapté à vos besoins.
             </p>
           </div>
+
+          {/* Réservations ouvertes 7 jours avant (annonce jusqu'à FIN_ANNONCE) */}
+          <EncartReservations />
 
           {/* Calendrier branché sur le planning de l'application */}
           <Planning />
@@ -221,6 +226,21 @@ const SportSante = () => {
               <AccordionContent className="text-muted-foreground">
                 Choisissez votre adhésion sur la page Tarifs, puis contactez-nous
                 via le formulaire de contact. Nous vous confirmerons votre inscription.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-5" className="border rounded-lg px-6">
+              <AccordionTrigger className="text-left font-semibold">
+                Quand puis-je réserver un cours ?
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                À partir du 1<sup>er</sup> janvier 2027, chaque cours s'ouvre à la réservation 7 jours avant,
+                à la même heure : le cours du mardi 5 janvier à 11 h 30 s'ouvre le mardi 29 décembre à 11 h 30.
+                Vos réservations déjà faites restent valables, et la même règle s'applique à tous les adhérents,
+                abonnement au mois comme à l'année. Si le cours est complet, inscrivez-vous sur la liste d'attente :
+                la première place libérée vous revient automatiquement. Votre coach peut aussi réserver pour vous.{" "}
+                <a href={LIEN_PLANNING} className="font-medium text-accent-texte underline underline-offset-4 hover:no-underline">
+                  Voir le planning
+                </a>
               </AccordionContent>
             </AccordionItem>
           </Accordion>

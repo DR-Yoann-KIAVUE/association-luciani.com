@@ -22,6 +22,7 @@ import AppSection, { StoreBadges } from "@/components/AppSection";
 import CarteCoeurSection from "@/components/CarteCoeurSection";
 import Planning from "@/components/Planning";
 import TrouverMonCours from "@/components/TrouverMonCours";
+import { AnnonceReservations } from "@/components/AnnonceReservations";
 const Home = () => {
 
   const trustIndicators = [
@@ -122,6 +123,9 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Réservations ouvertes 7 jours avant (annonce jusqu'à FIN_ANNONCE) */}
+      <AnnonceReservations />
 
       {/* Nos Pôles */}
       <section className="py-20 bg-background">
